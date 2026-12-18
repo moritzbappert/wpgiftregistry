@@ -527,6 +527,11 @@ var mPopup = (function($) {
 
             // implement error message here
 
+        })
+        .always(function() {
+            // reload the gift list so the reservation is visible right away
+            // (the AJAX handler returns an empty body, so .done() never fires)
+            window.location.reload();
         });
 
         closePopup();
